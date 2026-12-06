@@ -1,0 +1,57 @@
+ customer_id_rows | distinct_people 
+------------------+-----------------
+            99441 |           96096
+(1 row)
+
+ review_rows | distinct_review_ids | orders_reviewed | orders_with_multiple_reviews 
+-------------+---------------------+-----------------+------------------------------
+       99224 |               98410 |           98673 |                          547
+(1 row)
+
+ exact_duplicate_rows | distinct_zip_prefixes 
+----------------------+-----------------------
+               261831 |                 19015
+(1 row)
+
+ order_status | orders | missing_approved | missing_carrier_date | missing_delivery_date 
+--------------+--------+------------------+----------------------+-----------------------
+ delivered    |  96478 |               14 |                    2 |                     8
+ shipped      |   1107 |                0 |                    0 |                  1107
+ canceled     |    625 |              141 |                  550 |                   619
+ unavailable  |    609 |                0 |                  609 |                   609
+ invoiced     |    314 |                0 |                  314 |                   314
+ processing   |    301 |                0 |                  301 |                   301
+ created      |      5 |                5 |                    5 |                     5
+ approved     |      2 |                0 |                    2 |                     2
+(8 rows)
+
+ no_category | no_weight 
+-------------+-----------
+         610 |         2
+(1 row)
+
+ delivered_before_purchase | delivered_before_carrier_pickup | approved_before_purchase | carrier_before_purchase | carrier_before_approval | estimate_before_purchase | delivered_status_no_date | other_status_has_delivery_date 
+---------------------------+---------------------------------+--------------------------+-------------------------+-------------------------+--------------------------+--------------------------+--------------------------------
+                         0 |                              23 |                        0 |                     166 |                    1359 |                        0 |                        8 |                              6
+(1 row)
+
+ review_before_purchase 
+------------------------
+                     74
+(1 row)
+
+               check_name               |  n  
+----------------------------------------+-----
+ categories missing English translation |   2
+ orders without reviews                 | 768
+ orders without payments                |   1
+ delivered orders without items         |   0
+ orders without items                   | 775
+ customer ZIPs not in geolocation       | 278
+(6 rows)
+
+ orders_compared | differ_by_more_than_1_cent | differ_by_more_than_1_real 
+-----------------+----------------------------+----------------------------
+           98665 |                        303 |                        249
+(1 row)
+

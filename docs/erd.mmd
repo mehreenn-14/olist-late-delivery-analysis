@@ -1,0 +1,76 @@
+erDiagram
+    customers ||--o{ orders : "places (customer_id)"
+    orders ||--|{ order_items : "contains (order_id)"
+    orders ||--o{ order_payments : "paid by (order_id)"
+    orders ||--o{ order_reviews : "reviewed in (order_id)"
+    products ||--o{ order_items : "sold as (product_id)"
+    sellers ||--o{ order_items : "fulfils (seller_id)"
+    product_category_translation ||--o{ products : "names category (no FK)"
+
+    customers {
+        char32 customer_id PK "one per ORDER"
+        char32 customer_unique_id "one per PERSON"
+        char5 customer_zip_code_prefix
+        text customer_city
+        char2 customer_state
+    }
+    orders {
+        char32 order_id PK
+        char32 customer_id FK
+        text order_status
+        timestamp order_purchase_timestamp
+        timestamp order_approved_at
+        timestamp order_delivered_carrier_date
+        timestamp order_delivered_customer_date
+        timestamp order_estimated_delivery_date
+    }
+    order_items {
+        char32 order_id PK,FK
+        int order_item_id PK
+        char32 product_id FK
+        char32 seller_id FK
+        timestamp shipping_limit_date
+        numeric price
+        numeric freight_value
+    }
+    order_payments {
+        char32 order_id PK,FK
+        int payment_sequential PK
+        text payment_type
+        int payment_installments
+        numeric payment_value
+    }
+    order_reviews {
+        char32 review_id PK
+        char32 order_id PK,FK
+        smallint review_score
+        text review_comment_title
+        text review_comment_message
+        timestamp review_creation_date
+        timestamp review_answer_timestamp
+    }
+    products {
+        char32 product_id PK
+        text product_category_name
+        int product_weight_g
+        int product_length_cm
+        int product_height_cm
+        int product_width_cm
+    }
+    sellers {
+        char32 seller_id PK
+        char5 seller_zip_code_prefix
+        text seller_city
+        char2 seller_state
+    }
+    product_category_translation {
+        text product_category_name PK
+        text product_category_name_english
+    }
+    geolocation {
+        char5 geolocation_zip_code_prefix "no PK, no FK"
+        float geolocation_lat
+        float geolocation_lng
+        text geolocation_city
+        char2 geolocation_state
+    }

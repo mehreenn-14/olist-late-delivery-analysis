@@ -1,0 +1,4 @@
+# Raw data is not committed (geolocation alone is ~59 MB). See README for download steps.
+data/
+*.csv
+.DS_Store
